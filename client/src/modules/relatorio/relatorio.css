@@ -1,0 +1,6 @@
+/* Classe utilitária usada pelos componentes do módulo Relatório da Missão
+   (importados do app original), equivalente à definida no index.css dele. */
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

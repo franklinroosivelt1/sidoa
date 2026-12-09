@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796532998206,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796532998206,
+      "tag": "0002_tabelas_dos_modulos_ficha_e_diario",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796755859286,
+      "tag": "0003_tabelas_do_modulo_relatorio_da_missao",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796756079226,
+      "tag": "0004_remove_tabelas_do_relatorio_armazenamento_local",
+      "breakpoints": true
+    }
+  ]
+}
