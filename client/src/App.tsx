@@ -9,7 +9,7 @@
 // - diario    → Diário de Bordo
 
 import { useEffect, useState } from "react";
-import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
+import { SafeAreaTopScrim } from "./lib/space-compat";
 import { BookOpenText, ChevronRight, ClipboardList, FileText, Info } from "lucide-react";
 import brasaoBpaUrl from "./assets/brasao-bpa.png";
 import { APP_VERSION, getTelemetryStatus, setTelemetryScreen, track } from "./lib/telemetry";

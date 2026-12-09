@@ -1,12 +1,10 @@
-import { actionFields } from '@hatch/space-sdk/fields' with { type: 'macro' };
-import type { Actions } from '../../../../../server/src/actions';
 import React, { useState } from 'react';
 import { Fuel, X } from 'lucide-react';
 import { TIPOS_COMBUSTIVEL } from '../lib/types';
 import type { AbastecimentoRow } from '../lib/types';
 import { generateId, getTodayBR, maskDateBR, maskTimeBR } from '../lib/formatters';
 
-const FIELDS = actionFields<typeof Actions>();
+import { FIELDS } from '../../../lib/action-fields';
 
 interface AbastecimentoModalProps {
   isOpen: boolean;

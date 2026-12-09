@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { actionFields } from '@hatch/space-sdk/fields' with { type: 'macro' };
-import type { Actions } from '../../../../../server/src/actions';
 import {
 Download,
 Eye,
@@ -22,7 +20,7 @@ summarizeAbastecimentos,
 import { downloadDiarioPdf } from '../lib/pdf';
 import { DocumentSheetPreview } from './DocumentSheetPreview';
 
-const FIELDS = actionFields<typeof Actions>();
+import { FIELDS } from '../../../lib/action-fields';
 
 interface HistoricoViewProps {
   diarios: DiarioDeBordo[];

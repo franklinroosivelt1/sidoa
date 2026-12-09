@@ -87,20 +87,55 @@ Pré-requisitos: **Bun** (o projeto usa `bun@1.3.10`, veja `package.json`) e Nod
 
 ```bash
 bun install
-bun run build        # gera o cliente em client/dist (e o servidor)
+bun run build        # gera o cliente estático em client/dist/
 ```
 
-> **Limitação conhecida:** o projeto nasceu dentro do ambiente Muse e depende do
-> pacote `@hatch/space-sdk` (instalado a partir de um caminho local do ambiente,
-> `file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz`) e do
-> `bun-plugin-tailwind`, que chega como dependência dele. **Fora do ambiente Muse,
-> o `bun install` falha nessa dependência**, porque o SDK não está publicado no npm.
-> O SDK é usado para poucas coisas: o `SafeAreaTopScrim` e o `spaceQueryClient`
-> no cliente e as *actions* do servidor. Para rodar o projeto fora do Muse é
-> preciso substituir esses usos (por exemplo, trocar `SafeAreaTopScrim` por um
-> componente próprio e as *actions* por funções locais) ou disponibilizar o SDK.
-> O código-fonte dos 3 módulos está completo neste repositório; só a camada de
-> integração com o ambiente Muse precisa desse ajuste.
+> **Resolvido em 09/12/2026:** o projeto nasceu dentro do ambiente Muse e usava
+> o pacote interno `@hatch/space-sdk` (que não existe fora do Muse e não está
+> no npm). Os poucos usos dele foram substituídos por uma camada de
+> compatibilidade dentro do próprio repositório — `client/src/lib/space-compat.tsx`
+> (`spaceQueryClient` e `SafeAreaTopScrim`) e `client/src/lib/action-fields.ts`
+> (atributos de formulário gerados a partir dos schemas do servidor, antes
+> produzidos pelo macro do SDK). O `bun install` e o build agora funcionam
+> fora do Muse, sem nenhuma dependência local. A pasta `server/` continua no
+> repositório apenas como referência do artefato web do Muse — o deploy na
+> Vercel e o APK usam só o cliente, que é 100% local (localStorage e
+> IndexedDB).
+
+## Deploy na Vercel (link para usar no iPhone)
+
+O app é um site estático: o build gera `client/dist/` e não precisa de
+servidor — os dados ficam no aparelho de quem usa (localStorage e IndexedDB).
+Por isso ele funciona também pelo link da Vercel, inclusive no iPhone (abrir
+no Safari e usar "Adicionar à Tela de Início" para deixar o ícone na tela
+inicial, como um app).
+
+O repositório já traz o `vercel.json` com a configuração pronta:
+
+| Configuração | Valor |
+| --- | --- |
+| Framework Preset | Other (nenhum) |
+| Install Command | `bun install --frozen-lockfile` |
+| Build Command | `bun run build:web` |
+| Output Directory | `client/dist` |
+| Variáveis de ambiente | nenhuma |
+
+Passo a passo:
+
+1. Entrar em <https://vercel.com> e clicar em **Add New → Project**.
+2. Escolher **Import Git Repository** e selecionar `franklinroosivelt1/sidoa`.
+3. Confirmar as configurações acima (a Vercel já detecta o Bun pelo
+   `bun.lock` e preenche o Install Command; o Build Command e o Output
+   Directory vêm do `vercel.json`).
+4. Clicar em **Deploy** e aguardar o build terminar.
+5. Copiar o link gerado (ex.: `https://sidoa.vercel.app`) e abrir no iPhone.
+
+> **Atenção:** o link precisa de internet para carregar na primeira vez. Em
+> campo, sem internet, o app carregado continua funcionando com os dados do
+> aparelho — mas se a página for fechada e reaberta sem sinal, o navegador
+> pode não conseguir recarregar o site. Para uso 100% offline no Android,
+> use o APK; no iPhone, o "Adicionar à Tela de Início" ajuda, mas o offline
+> completo no iOS depende do cache do Safari.
 
 ## Como gerar o APK (Android)
 
@@ -108,7 +143,7 @@ Pré-requisitos: JDK 17, Android SDK (API 36) e Gradle instalados, e o SDK do
 Android configurado (`ANDROID_HOME` / `ANDROID_SDK_ROOT`).
 
 ```bash
-# 1. Instalar as dependências (ver a limitação acima sobre o @hatch/space-sdk)
+# 1. Instalar as dependências
 bun install
 
 # 2. Construir o cliente offline (gera client/dist/)

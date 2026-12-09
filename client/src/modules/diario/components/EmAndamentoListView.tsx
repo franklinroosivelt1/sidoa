@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { actionFields } from '@hatch/space-sdk/fields' with { type: 'macro' };
-import type { Actions } from '../../../../../server/src/actions';
 import { ArrowRight, Clock, FilePlus2, Pencil, Trash2 } from 'lucide-react';
 import type { DiarioDeBordo } from '../lib/types';
 import {
@@ -9,7 +7,7 @@ formatTimestampBR,
 summarizeAbastecimentos,
 } from '../lib/formatters';
 
-const FIELDS = actionFields<typeof Actions>();
+import { FIELDS } from '../../../lib/action-fields';
 
 interface EmAndamentoListViewProps {
   diarios: DiarioDeBordo[];

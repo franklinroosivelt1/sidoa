@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import {
 ArrowLeft,
 Check,
@@ -20,9 +19,8 @@ X,
 import { api, type ApiResponse } from "../../api";
 import { baixarArquivo } from "../../lib/download";
 import { track } from "../../lib/telemetry";
-import type { Actions } from "../../../../server/src/actions";
 
-const FIELDS = actionFields<typeof Actions>();
+import { FIELDS } from "../../lib/action-fields";
 
 type RascunhoResp = ApiResponse<typeof api, "getRascunho">;
 type Conteudo = RascunhoResp["conteudo"];

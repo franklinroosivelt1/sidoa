@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { actionFields } from '@hatch/space-sdk/fields' with { type: 'macro' };
-import type { Actions } from '../../../../../server/src/actions';
 import {
 AlertTriangle,
 Car,
@@ -40,7 +38,7 @@ createEmptyOcorrencia,
 import { AbastecimentoModal } from './AbastecimentoModal';
 import { DocumentSheetPreview } from './DocumentSheetPreview';
 
-const FIELDS = actionFields<typeof Actions>();
+import { FIELDS } from '../../../lib/action-fields';
 
 type EditorTab = 'deslocamentos' | 'abastecimentos' | 'rotas' | 'ocorrencias' | 'preview';
 
